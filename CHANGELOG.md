@@ -1,5 +1,12 @@
 # Changelog
 
+## Fork, unreleased
+
+- The Build, Hangar, Parts bin, crew and recovery windows use KSP's own graphics, font and text colors, so they look like other KSP windows and
+  follow UI themes such as ZTheme.
+- Plainer: no banner title bars, count badges or all-capitals labels. Every function is still there.
+- "Phil's Design Bureau" is called the Craft Library, to match its fork.
+
 ## Unreleased
 
 - **The mod is now called Phil's Hangar** (it was Phil's Reusability Suite), and Phil's Builds is now Phil's Design

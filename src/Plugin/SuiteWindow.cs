@@ -94,22 +94,15 @@ namespace PhilsReusabilitySuite
         /// <summary>The window header: the suite's name or a title, something on the right, and a close button.</summary>
         public static void HeaderBar(string title, string right, Action close, Action tabs = null)
         {
-            GUILayout.BeginHorizontal(Look.Header, GUILayout.Height(50));
-            if (title == null)
-            {
-                GUILayout.Label("Phil's", Look.TitleMuted, GUILayout.ExpandWidth(false), GUILayout.Height(50));
-                GUILayout.Space(6);
-                GUILayout.Label("Hangar", Look.Title, GUILayout.ExpandWidth(false), GUILayout.Height(50));
-            }
-            else GUILayout.Label(title, Look.TitleMuted, GUILayout.ExpandWidth(false), GUILayout.Height(50));
+            Rect r = GUILayoutUtility.GetRect(100, 36, GUILayout.ExpandWidth(true), GUILayout.Height(36));
+            GUI.Label(new Rect(r.x, r.y, r.width, r.height), title ?? "Hangar", Look.Title);
+            if (!string.IsNullOrEmpty(right)) GUI.Label(new Rect(r.xMax - 244, r.y, 200, r.height), right, Look.EyebrowRight);
+            if (GUI.Button(new Rect(r.xMax - 34, r.y + 7, 24, 22), "×", Look.Close)) close();
+            if (tabs == null) return;
+            GUILayout.BeginHorizontal();
             GUILayout.Space(14);
-            tabs?.Invoke();
+            tabs();
             GUILayout.FlexibleSpace();
-            if (!string.IsNullOrEmpty(right)) GUILayout.Label(right, Look.Eyebrow, GUILayout.ExpandWidth(false), GUILayout.Height(50));
-            GUILayout.Space(8);
-            GUILayout.BeginVertical(); GUILayout.Space(10);
-            if (GUILayout.Button("×", Look.Close, GUILayout.Width(30), GUILayout.Height(30))) close();
-            GUILayout.EndVertical();
             GUILayout.EndHorizontal();
         }
 
@@ -133,13 +126,13 @@ namespace PhilsReusabilitySuite
             else BinTab(sc);
             GUILayout.EndHorizontal();
             GUILayout.EndVertical();
-            GUI.DragWindow(new Rect(0, 0, 10000, 50));
+            GUI.DragWindow(new Rect(0, 0, 10000, 38));
         }
 
         void TabButton(int i, string label, int count)
         {
-            GUILayout.BeginVertical(); GUILayout.Space(10);
-            if (GUILayout.Button(label + "   <color=#ffa62b><b>" + count + "</b></color>", Tab == i ? Look.TabOn : Look.Tab, GUILayout.Height(30), GUILayout.ExpandWidth(false)))
+            GUILayout.BeginVertical(); GUILayout.Space(5);
+            if (GUILayout.Button(label + "  <color=#b1b1b1>" + count + "</color>", Tab == i ? Look.TabOn : Look.Tab, GUILayout.Height(28), GUILayout.ExpandWidth(false)))
             {
                 Tab = i;
                 error = null;
@@ -171,7 +164,7 @@ namespace PhilsReusabilitySuite
                 {
                     int lines = Suite.Lines(f);
                     GUILayout.BeginHorizontal(); GUILayout.Space(16);
-                    GUILayout.Label("<b>" + f + "</b>   <color=#9ba7c0>" + lines + (lines == 1 ? " build line" : " build lines") + "</color>", Look.H2Muted);
+                    GUILayout.Label("<b>" + f + "</b>   <color=#b7fe00>" + lines + (lines == 1 ? " build line" : " build lines") + "</color>", Look.H2Muted);
                     GUILayout.EndHorizontal();
                     List<BuildJob> jobs = sc.Jobs.Where(j => j.Facility == f).ToList();
                     if (jobs.Count == 0) Indent(() => GUILayout.Label("Nothing being built.", Look.Hint));
@@ -180,7 +173,7 @@ namespace PhilsReusabilitySuite
                 }
                 Indent(() =>
                 {
-                    if (GUILayout.Button("Build from Phil's Design Bureau…", Look.Ghost, GUILayout.Height(32), GUILayout.ExpandWidth(false))) { OpenLibrary(); GUIUtility.ExitGUI(); }
+                    if (GUILayout.Button("Build from the Craft Library…", Look.Ghost, GUILayout.Height(32), GUILayout.ExpandWidth(false))) { OpenLibrary(); GUIUtility.ExitGUI(); }
                     GUILayout.Label("Queue a filed launcher or craft without opening the VAB or SPH.", Look.Hint);
                 });
             }
@@ -188,7 +181,7 @@ namespace PhilsReusabilitySuite
             GUILayout.EndScrollView();
 
             GUILayout.BeginVertical(Look.Notice, GUILayout.Width(300), GUILayout.ExpandHeight(true));
-            GUILayout.Label("READY TO LAUNCH", Look.Section);
+            GUILayout.Label("Ready to launch", Look.Section);
             List<HangarShip> ready = sc.Hangar.Where(h => h.Ready && h.ReservedBy == null).ToList();
             if (ready.Count == 0) GUILayout.Label("Nothing yet. Finished builds wait here and in the hangar.", Look.Hint);
             scrollSide = GUILayout.BeginScrollView(scrollSide);
@@ -263,7 +256,7 @@ namespace PhilsReusabilitySuite
             Indent(() =>
             {
                 GUILayout.BeginHorizontal();
-                GUILayout.Label("<b>Build from Phil's Design Bureau</b>", Look.H2Muted);
+                GUILayout.Label("<b>Build from the Craft Library</b>", Look.H2Muted);
                 GUILayout.FlexibleSpace();
                 if (GUILayout.Button("Back to the queue", Look.Ghost, GUILayout.Height(28), GUILayout.ExpandWidth(false))) { picking = false; library = null; GUIUtility.ExitGUI(); }
                 GUILayout.EndHorizontal();
@@ -277,7 +270,7 @@ namespace PhilsReusabilitySuite
                 GUILayout.EndHorizontal();
                 GUILayout.Space(6);
             });
-            if (library.Count == 0) Indent(() => GUILayout.Label("Nothing is filed yet. File craft with the Save panel of Phil's Design Bureau, in the VAB or SPH.", Look.Hint));
+            if (library.Count == 0) Indent(() => GUILayout.Label("Nothing is filed yet. File craft with the Craft Library's Save window, in the VAB or SPH.", Look.Hint));
             foreach (BuildsLink.LibraryBuild item in library.ToList()) Indent(() => LibraryCard(item));
         }
 
@@ -296,12 +289,12 @@ namespace PhilsReusabilitySuite
             if (BuildsLink.HasPictures) { Look.Picture(BuildsLink.Picture(item.Design.Id), 52, 46); GUILayout.Space(10); }
             GUILayout.BeginVertical();
             GUILayout.BeginHorizontal();
-            GUILayout.Label(item.Design.Name, Look.Name, GUILayout.ExpandWidth(false));
+            GUILayout.Label(item.Design.Name, Look.Name, GUILayout.ExpandWidth(false), GUILayout.Height(24));
             GUILayout.Space(6);
             if (q.BinParts > 0) { Look.Chip("Parts from the bin", Look.ChipReuse); GUILayout.Space(4); }
             if (item.Ready > 0) Look.Chip(item.Ready + " ready in the hangar", Look.ChipGrey);
             GUILayout.FlexibleSpace();
-            GUILayout.Label(Pricing.Funds(q.Total + extra) + " · " + (seconds <= 0 ? "ready now" : Pricing.Duration(seconds, S)), Look.Name, GUILayout.ExpandWidth(false));
+            GUILayout.Label(Pricing.Funds(q.Total + extra) + " · " + (seconds <= 0 ? "ready now" : Pricing.Duration(seconds, S)), Look.Name, GUILayout.ExpandWidth(false), GUILayout.Height(24));
             GUILayout.EndHorizontal();
             // Which parts the bin gives, and what a worn one costs to refurbish (Phil didn't know it had used them).
             QuoteLine bin = q.Lines.FirstOrDefault(l => l.Kind == OwnerKind.Bin);
@@ -339,7 +332,7 @@ namespace PhilsReusabilitySuite
             GUILayout.BeginHorizontal();
             Look.Chip(lineLabel, Look.ChipGrey);
             GUILayout.Space(6);
-            GUILayout.Label(sc.TitleOf(j), Look.Name, GUILayout.ExpandWidth(false));
+            GUILayout.Label(sc.TitleOf(j), Look.Name, GUILayout.ExpandWidth(false), GUILayout.Height(24));
             GUILayout.Space(6);
             Ship kept = sc.KeptShipOf(j);
             if (kept != null) Look.Chip(j.NewPrice >= 0.5 || j.BinTaken.Count > 0 ? "Refit" : "Refurbish", Look.ChipReuse);
@@ -402,7 +395,7 @@ namespace PhilsReusabilitySuite
             {
                 List<HangarShip> ships = sc.Hangar.Where(h => GroupOf(h) == group).ToList();
                 if (ships.Count == 0) continue;
-                Indent(() => GUILayout.Label(group.ToUpperInvariant(), Look.Section));
+                Indent(() => GUILayout.Label(group, Look.Section));
                 foreach (HangarShip h in ships) Indent(() => ShipRow(sc, h));
             }
             GUILayout.EndVertical();
@@ -463,7 +456,7 @@ namespace PhilsReusabilitySuite
             double price = pip.Price;
             int n = pip.Behind;
             GUILayout.Space(8);
-            GUILayout.Label("PIP PARTS · " + n + " BEHIND", Look.Section);
+            GUILayout.Label("PIP parts · " + n + " behind", Look.Section);
             // Phil: a ship's own old parts can fly as they are.
             GUILayout.Label(list + ". " + (n == 1 ? "Its program has" : "Their programs have") + " moved on since " + (n == 1 ? "it was" : "they were")
                             + " built. It can fly with " + (n == 1 ? "it" : "them") + " as " + (n == 1 ? "it is" : "they are") + ".", Look.Meta);
@@ -509,7 +502,7 @@ namespace PhilsReusabilitySuite
             int n = pip.Behind;
             string fee = price < 0.5 ? "free" : Pricing.Funds(price);
             GUILayout.BeginVertical(Look.Notice);
-            GUILayout.Label("<color=#ffcf5a>" + h.DisplayName + " has " + (n == 1 ? "a PIP part" : n + " PIP parts") + " behind:</color> " + list
+            GUILayout.Label("<color=#fdcf00>" + h.DisplayName + " has " + (n == 1 ? "a PIP part" : n + " PIP parts") + " behind:</color> " + list
                             + ". Update " + (n == 1 ? "it" : "them") + " too (" + fee + "), or restore it with " + (n == 1 ? "it" : "them") + " as " + (n == 1 ? "it is" : "they are") + "?",
                             Look.Meta, GUILayout.Width(270));
             GUILayout.BeginHorizontal();
@@ -553,7 +546,7 @@ namespace PhilsReusabilitySuite
 
         void ShipDetail(PRSScenario sc, HangarShip h)
         {
-            GUILayout.Label(GroupOf(h).ToUpperInvariant(), Look.Section);
+            GUILayout.Label(GroupOf(h), Look.Section);
             GUILayout.Label(h.DisplayName, Look.H2);
             string under = BuildsLink.Under(h);
             if (under != null) GUILayout.Label("on " + under, Look.Meta);
@@ -578,18 +571,18 @@ namespace PhilsReusabilitySuite
                 BuildsLink.Restore r = RestoreFor(h);
                 // Prices and the flight log scroll; the buttons stay at the bottom, however long the log gets.
                 scrollDetail = GUILayout.BeginScrollView(scrollDetail, GUILayout.ExpandHeight(true));
-                GUILayout.Label("WEAR · " + Core.Wear.Percent(h.Wear), Look.Section);
+                GUILayout.Label("Wear · " + Core.Wear.Percent(h.Wear), Look.Section);
                 GUILayout.Label(worn ? "<color=#ff8a7a>Worn out: it must be refurbished before it flies again.</color>"
                                 : h.Wear < 0.005 ? "Like new." : "From how hard its flights were: speed, heat and G. Refurbishing takes it back to 0%; it's optional until 100%.", Look.Meta);
                 PipSection(sc, h);
                 GUILayout.Space(8);
-                GUILayout.Label("LAUNCH AS IT IS", Look.Section);
+                GUILayout.Label("Launch as it is", Look.Section);
                 if (worn) Line("Launch", "refurbish first");
                 else Line(h.Ready ? "Fuelled · launch" : "Fuel back to launch levels", h.Ready ? "free" : Pricing.Funds(q.FuelPrice));
                 if (canRefurbish)
                 {
                     GUILayout.Space(8);
-                    GUILayout.Label("REFURBISH TO 0% WEAR", Look.Section);
+                    GUILayout.Label("Refurbish to 0% wear", Look.Section);
                     Line("Refurbish", Pricing.Funds(q.RefurbishPrice));
                     Line("Fuel", Pricing.Funds(q.FuelPrice));
                     Line("Total · time", Pricing.Funds(q.Total) + " · " + Pricing.Duration(q.Seconds, S));
@@ -597,7 +590,7 @@ namespace PhilsReusabilitySuite
                 if (r != null)
                 {
                     GUILayout.Space(8);
-                    GUILayout.Label("RESTORE · WHAT IT LOST", Look.Section);
+                    GUILayout.Label("Restore what it lost", Look.Section);
                     Line(r.NewParts + (r.NewParts == 1 ? " new part" : " new parts") + (r.Quote.BinParts > 0 ? " (" + r.Quote.BinParts + " from the bin)" : ""), Pricing.Funds(r.Quote.NewPrice));
                     Line("Refurbish the rest", Pricing.Funds(r.Quote.RefurbishPrice));
                     if (r.Quote.AssemblyParts > 0) Line("Assembly · " + Suite.Parts(r.Quote.AssemblyParts), Pricing.Funds(r.Quote.AssemblyPrice));
@@ -614,7 +607,7 @@ namespace PhilsReusabilitySuite
                 if (log.Count > 0)
                 {
                     GUILayout.Space(8);
-                    GUILayout.Label("FLIGHTS", Look.Section);
+                    GUILayout.Label("Flights", Look.Section);
                     foreach (string e in log) GUILayout.Label(e, Look.Meta);
                 }
                 GUILayout.EndScrollView();

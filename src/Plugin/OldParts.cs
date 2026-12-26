@@ -38,7 +38,7 @@ namespace PhilsReusabilitySuite
             GUILayout.BeginVertical(Look.Notice);
             if (!confirming)
             {
-                GUILayout.Label("<color=#ffcf5a>" + (n == 1 ? "A part in the parts bin fits" : n + " parts in the parts bin fit") + " once updated:</color> "
+                GUILayout.Label("<color=#fdcf00>" + (n == 1 ? "A part in the parts bin fits" : n + " parts in the parts bin fit") + " once updated:</color> "
                                 + List(q.OldBin) + ". " + (n == 1 ? "Its program has" : "Their programs have") + " moved on since " + (n == 1 ? "it was" : "they were")
                                 + " built. Update " + (n == 1 ? "it" : "them") + " to the current Mk (" + fee + ") and use " + (n == 1 ? "it" : "them") + "?",
                                 Look.Meta, GUILayout.Width(width));

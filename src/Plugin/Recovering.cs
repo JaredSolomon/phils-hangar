@@ -255,7 +255,7 @@ namespace PhilsReusabilitySuite
             GUILayout.BeginVertical();
             GUILayout.Space(16);
             GUILayout.BeginHorizontal(); GUILayout.Space(18); GUILayout.BeginVertical();
-            GUILayout.Label("RECOVER", Look.Section);
+            GUILayout.Label("Recover", Look.Title);
             GUILayout.Label(vessel.vesselName, Look.H2);
             string where = km < 2 ? "At the Space Center" : "Landed " + Math.Round(km).ToString("N0") + " km from KSC";
             GUILayout.Label(where + (factor < 1 ? " · stock would give back " + Math.Round(factor * 100) + "%" : ""), Look.Meta);
@@ -272,10 +272,10 @@ namespace PhilsReusabilitySuite
             GUILayout.Space(12);
             GUILayout.BeginHorizontal(Look.Footer);
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Cancel", Look.Ghost, GUILayout.Height(38))) Destroy(gameObject);
+            if (GUILayout.Button("Cancel", Look.Ghost, GUILayout.Height(32))) Destroy(gameObject);
             GUILayout.Space(8);
             string go = pick == RecoverChoice.Hangar ? (canFly ? "Bring it home" : "Bring the parts home") + (Suite.Career ? " · " + TransportText : "") : "Sell it · +" + Pricing.Funds(Scrap);
-            if (GUILayout.Button(go, Look.Go, GUILayout.Height(38), GUILayout.MinWidth(200)))
+            if (GUILayout.Button(go, Look.Go, GUILayout.Height(32), GUILayout.MinWidth(200)))
             {
                 Action<RecoverChoice> done = onChoose;
                 RecoverChoice choice = pick;

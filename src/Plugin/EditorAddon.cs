@@ -443,13 +443,13 @@ namespace PhilsReusabilitySuite
         {
             if (Landings == null || Landings.Count == 0) return;
             GUILayout.Space(8);
-            GUILayout.Label("LANDING CHECK · pieces that drop off, empty, chutes open if a probe core or crew can open them", Look.Section);
+            GUILayout.Label("Landing check · dropped pieces, empty; chutes need a probe core or crew", Look.Section);
             landingScroll = GUILayout.BeginScrollView(landingScroll, GUILayout.Height(LandingFixed));
             // Each piece on two full-width lines, its name and then how it lands: side by side, wrapped text in one
             // column was cut off where it ran longer than the other.
             foreach (StageReturns.EditorPiece p in Landings)
             {
-                GUILayout.Label((p.Count > 1 ? p.Count + " × " : "") + p.Label + " <color=#7d88a3>(" + Suite.Parts(p.Parts) + ")</color>", Look.Meta);
+                GUILayout.Label((p.Count > 1 ? p.Count + " × " : "") + p.Label + " <color=#b1b1b1>(" + Suite.Parts(p.Parts) + ")</color>", Look.Meta);
                 string line = StageReturns.LandingLine(p, out int tone);
                 GUILayout.Label("    " + line, tone > 0 ? Look.MetaGood : tone == 0 ? Look.MetaWarn : Look.MetaBad);
                 GUILayout.Space(2);
@@ -556,12 +556,12 @@ namespace PhilsReusabilitySuite
             if (Unfiled)
             {
                 GUILayout.BeginHorizontal(Look.Notice);
-                GUILayout.Label("<color=#ffcf5a>Not filed in Phil's Design Bureau.</color> A ship that isn't from a filed design goes to the parts bin when it comes home.", Look.Meta, GUILayout.Width(430));
+                GUILayout.Label("<color=#fdcf00>Not filed in the Craft Library.</color> A ship that isn't from a filed design goes to the parts bin when it comes home.", Look.Meta, GUILayout.Width(430));
                 GUILayout.FlexibleSpace();
                 if (GUILayout.Button("File it", Look.Ghost, GUILayout.Height(30), GUILayout.Width(80)))
                 {
                     try { PhilsBuilds.BuildsApi.OpenSave(); Showing = false; }
-                    catch (System.Exception ex) { Error = "Couldn't open the Save panel of Phil's Design Bureau: " + ex.Message; }
+                    catch (System.Exception ex) { Error = "Couldn't open the Craft Library's Save window: " + ex.Message; }
                 }
                 GUILayout.EndHorizontal();
                 GUILayout.Space(6);
@@ -571,10 +571,11 @@ namespace PhilsReusabilitySuite
             asking = OldQ.Draw(Quote, Refresh, 540);
 
             // What the build is made of: one build, broken down (Phil read these as cards to pick from).
-            GUILayout.Label("WHAT GOES INTO IT", Look.Section);
+            GUILayout.Label("What goes into it", Look.Section);
             scroll = GUILayout.BeginScrollView(scroll, GUILayout.Height(ListHeight()));
             foreach (QuoteLine line in Quote.Lines) DrawLine(line);
             GUILayout.EndScrollView();
+            GUILayout.Space(4);
             GUILayout.Label("Parts already built cost only their refurbish, which follows their ship's wear. Parts from the bin are already paid for. New parts cost their full price."
                 + (S.AssemblyShare > 0 ? " Putting a part on the ship costs " + (S.AssemblyShare * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "% of its price for assembly; parts already on a hangar ship are already assembled." : ""), Look.Hint);
             DrawLandings();
@@ -595,7 +596,7 @@ namespace PhilsReusabilitySuite
             GUILayout.EndVertical();
 
             GUILayout.Space(10);
-            GUILayout.Label("BUILD TIME", Look.Section);
+            GUILayout.Label("Build time", Look.Section);
             GUILayout.BeginHorizontal();
             PaceButton(Pace.Normal, "Normal", Pricing.Duration(Seconds(Pace.Normal), S));
             PaceButton(Pace.Overtime, "Overtime", Editing != null && Editing.Overtime ? "already on" : Pricing.Duration(Seconds(Pace.Overtime), S) + " · +" + Pricing.Funds(Extra(Pace.Overtime)));
@@ -612,7 +613,7 @@ namespace PhilsReusabilitySuite
             DrawFooter();
             GUILayout.EndVertical();
             ResizeCorner();
-            GUI.DragWindow(new Rect(0, 0, 10000, 50));
+            GUI.DragWindow(new Rect(0, 0, 10000, 38));
         }
 
         /// <summary>How tall the list is: what the player dragged it to, else the fixed height (S45), less on a screen too
@@ -620,7 +621,7 @@ namespace PhilsReusabilitySuite
         public float ListHeight()
         {
             if (listHeight > 0) return listHeight;
-            return Mathf.Min(ListFixed, Mathf.Max(120, Screen.height - 560 - (Landings.Count > 0 ? LandingFixed : 0)));
+            return Mathf.Min(ListFixed, Mathf.Max(120, Screen.height - 620 - (Landings.Count > 0 ? LandingFixed : 0)));
         }
 
         /// <summary>The panel's height on screen (the self-test checks it keeps one size).</summary>
@@ -757,14 +758,14 @@ namespace PhilsReusabilitySuite
             else if (!Suite.Career) GUILayout.Label("Sandbox: no funds, build time only.", Look.FooterText);
             GUILayout.EndVertical();
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Cancel", Look.Ghost, GUILayout.Height(38))) Showing = false;
+            if (GUILayout.Button("Cancel", Look.Ghost, GUILayout.Height(32))) Showing = false;
             GUILayout.Space(8);
             if (ReadyShip != null)
             {
                 // Refurbishing is optional (Phil): a fuelled ship with wear can still be refurbished first.
-                if (ReadyShip.Wear >= 0.005 && Quote != null && GUILayout.Button("Refurbish · " + Pricing.Funds(DueNow), Look.Ghost, GUILayout.Height(38))) Build();
+                if (ReadyShip.Wear >= 0.005 && Quote != null && GUILayout.Button("Refurbish · " + Pricing.Funds(DueNow), Look.Ghost, GUILayout.Height(32))) Build();
                 GUILayout.Space(8);
-                if (GUILayout.Button("Launch", Look.Go, GUILayout.Height(38), GUILayout.MinWidth(140)))
+                if (GUILayout.Button("Launch", Look.Go, GUILayout.Height(32), GUILayout.MinWidth(140)))
                 {
                     Showing = false;
                     EditorAddon.Instance.StockLaunch(ReadyShip);
@@ -775,14 +776,14 @@ namespace PhilsReusabilitySuite
                 if (AsIs != null && !Core.Wear.WornOut(AsIs.Wear))
                 {
                     double fuel = PRSScenario.Instance != null ? PRSScenario.Instance.RefuelPrice(AsIs) : 0;
-                    if (GUILayout.Button("Launch as it is · " + (fuel < 0.5 ? "free" : "fuel " + Pricing.Funds(fuel)), Look.Ghost, GUILayout.Height(38))) LaunchAsIs();
+                    if (GUILayout.Button("Launch as it is · " + (fuel < 0.5 ? "free" : "fuel " + Pricing.Funds(fuel)), Look.Ghost, GUILayout.Height(32))) LaunchAsIs();
                     GUILayout.Space(8);
                 }
                 string verb = Editing != null ? "Update build" : Chosen == Pace.Outsource ? "Outsource" : Chosen == Pace.Overtime ? (AsIs != null ? "Refurbish with overtime" : "Build with overtime") : AsIs != null ? "Refurbish" : "Build";
                 string label = verb + " · " + (DueNow < 0 ? "refund " + Pricing.Funds(-DueNow) : Pricing.Funds(DueNow));
-                if (OnlyLauncher) GUILayout.Button("Put a ship on it first", Look.GoOff, GUILayout.Height(38), GUILayout.MinWidth(180));
-                else if (asking) GUILayout.Button("Answer the parts bin first", Look.GoOff, GUILayout.Height(38), GUILayout.MinWidth(180));
-                else if (GUILayout.Button(label, Look.Go, GUILayout.Height(38), GUILayout.MinWidth(180))) Build();
+                if (OnlyLauncher) GUILayout.Button("Put a ship on it first", Look.GoOff, GUILayout.Height(32), GUILayout.MinWidth(180));
+                else if (asking) GUILayout.Button("Answer the parts bin first", Look.GoOff, GUILayout.Height(32), GUILayout.MinWidth(180));
+                else if (GUILayout.Button(label, Look.Go, GUILayout.Height(32), GUILayout.MinWidth(180))) Build();
             }
             GUILayout.EndHorizontal();
         }

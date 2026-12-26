@@ -1,5 +1,9 @@
 # Phil's Hangar
 
+> **This is a fork** of [phillipnutt/phils-hangar](https://github.com/phillipnutt/phils-hangar) with KSP-style windows,
+> also written by Claude. The features are Phil Nutt's. It installs in place of the original, in the same folder,
+> and uses the same saves; don't install both. On Linux, `Tools/build.sh` builds it.
+
 > **Written by an AI.** Every line of code in this mod was written by Claude (Anthropic's AI model).
 > Phil Nutt designs it and play-tests it. He isn't a programmer, and no human has reviewed the code.
 > Back up your saves before trying it.

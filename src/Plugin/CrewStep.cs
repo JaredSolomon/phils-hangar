@@ -102,7 +102,7 @@ namespace PhilsReusabilitySuite
         static string TraitOf(ProtoCrewMember c) => c.experienceTrait?.Title ?? c.trait ?? "";
 
         static string TraitLine(ProtoCrewMember c) =>
-            TraitOf(c) + (c.experienceLevel > 0 ? "  <color=#ffa62b>" + new string('★', Mathf.Clamp(c.experienceLevel, 0, 5)) + "</color>" : " · level 0");
+            TraitOf(c) + (c.experienceLevel > 0 ? "  <color=#b7fe00>" + new string('★', Mathf.Clamp(c.experienceLevel, 0, 5)) + "</color>" : " · level 0");
 
         // ---- Drawing ----
 
@@ -128,13 +128,13 @@ namespace PhilsReusabilitySuite
 
             // The crew, by part, seat by seat.
             GUILayout.BeginVertical(Look.Notice, GUILayout.Width(380), GUILayout.ExpandHeight(true));
-            GUILayout.Label("CREW", Look.Section);
+            GUILayout.Label("Crew", Look.Section);
             scrollCrew = GUILayout.BeginScrollView(scrollCrew, GUILayout.ExpandHeight(true));
             foreach (PartCrewManifest pcm in crewList.GetCrewableParts())
             {
                 ProtoCrewMember[] seats = pcm.GetPartCrew();
                 if (seats.Length == 0) continue;
-                GUILayout.Label("<color=#ffa62b>" + (pcm.PartInfo != null ? pcm.PartInfo.title : "Crewed part") + "</color>", Look.Meta);
+                GUILayout.Label("<color=#b7fe00>" + (pcm.PartInfo != null ? pcm.PartInfo.title : "Crewed part") + "</color>", Look.Meta);
                 for (int i = 0; i < seats.Length; i++)
                 {
                     int seat = i;
@@ -163,7 +163,7 @@ namespace PhilsReusabilitySuite
 
             // The kerbals at home.
             GUILayout.BeginVertical(Look.Notice, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
-            GUILayout.Label("AVAILABLE", Look.Section);
+            GUILayout.Label("Available", Look.Section);
             List<ProtoCrewMember> home = AtHome(crewList);
             bool room = AnyEmptySeat(crewList);
             scrollAvail = GUILayout.BeginScrollView(scrollAvail, GUILayout.ExpandHeight(true));
@@ -180,10 +180,10 @@ namespace PhilsReusabilitySuite
             int going = crewList.GetAllCrew(false).Count;
             GUILayout.Label(going == 0 ? "Nobody aboard: it flies uncrewed." : "Starts with KSP's own picks. Change anyone, then launch.", Look.FooterText);
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Cancel", Look.Ghost, GUILayout.Height(38))) { crewShip = null; crewList = null; error = null; GUIUtility.ExitGUI(); }
+            if (GUILayout.Button("Cancel", Look.Ghost, GUILayout.Height(32))) { crewShip = null; crewList = null; error = null; GUIUtility.ExitGUI(); }
             GUILayout.Space(8);
             string label = h.Ready ? "Launch · free" : "Refuel and launch · " + Core.Pricing.Funds(sc.RefuelPrice(h));
-            if (GUILayout.Button(label, Look.Go, GUILayout.Height(38), GUILayout.MinWidth(160))) { ConfirmCrew(); GUIUtility.ExitGUI(); }
+            if (GUILayout.Button(label, Look.Go, GUILayout.Height(32), GUILayout.MinWidth(160))) { ConfirmCrew(); GUIUtility.ExitGUI(); }
             GUILayout.EndHorizontal();
             GUILayout.EndVertical();
         }
