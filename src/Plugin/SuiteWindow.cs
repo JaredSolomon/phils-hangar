@@ -58,7 +58,6 @@ namespace PhilsReusabilitySuite
         {
             GameEvents.onGUIApplicationLauncherReady.Remove(AddButton);
             if (button != null && ApplicationLauncher.Instance != null) ApplicationLauncher.Instance.RemoveModApplication(button);
-            InputLockManager.RemoveControlLock("PRSSuiteWindow");
             if (Instance == this) Instance = null;
         }
 
@@ -76,7 +75,7 @@ namespace PhilsReusabilitySuite
 
         void OnGUI()
         {
-            if (!Show) { shown = false; InputLockManager.RemoveControlLock("PRSSuiteWindow"); return; }
+            if (!Show) { shown = false; return; }
             // Opening it works everything out afresh; after that, only a change does (Suite.Generation).
             if (!shown) { shown = true; Suite.Touch(); }
             GUI.skin = Look.Skin;
@@ -84,8 +83,7 @@ namespace PhilsReusabilitySuite
             rect = GUI.Window(GetInstanceID(), rect, Draw, GUIContent.none, Look.Window);
             // Phil: scrolling over a suite window scrolls only the window. While the mouse is over it, the scene under it and
             // its camera (the scroll-wheel zoom) are held.
-            if (rect.Contains(Event.current.mousePosition)) InputLockManager.SetControlLock((InEditor ? ControlTypes.EDITOR_LOCK : ControlTypes.KSC_ALL) | ControlTypes.CAMERACONTROLS, "PRSSuiteWindow");
-            else InputLockManager.RemoveControlLock("PRSSuiteWindow");
+            if (Show) ClickShield.Cover("PRSSuiteWindow", rect, (InEditor ? ControlTypes.EDITOR_LOCK : ControlTypes.KSC_ALL) | ControlTypes.CAMERACONTROLS);
         }
 
         /// <summary>Self-test only: keeps the window's corner this far from the mouse (negative: under it, positive: off it).</summary>

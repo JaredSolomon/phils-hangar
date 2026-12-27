@@ -238,7 +238,7 @@ namespace PhilsReusabilitySuite
             rect = GUILayout.Window(GetInstanceID(), rect, Draw, GUIContent.none, Look.Window, GUILayout.Width(520));
             // Everything but the camera is held while it's up, so you can look the ship over; over the prompt itself, the
             // camera is held too (Phil: scrolling over a suite window scrolls only the window).
-            InputLockManager.SetControlLock(rect.Contains(Event.current.mousePosition) ? ControlTypes.All : ControlTypes.All & ~ControlTypes.CAMERACONTROLS, "PRSRecoverPrompt");
+            if (open == this) ClickShield.Cover("PRSRecoverPrompt", rect, ControlTypes.All, ControlTypes.All & ~ControlTypes.CAMERACONTROLS);
         }
 
         /// <summary>Self-test only: keeps the prompt's corner this far from the mouse (negative: under it, positive: off it).</summary>
@@ -246,7 +246,6 @@ namespace PhilsReusabilitySuite
 
         void OnDestroy()
         {
-            InputLockManager.RemoveControlLock("PRSRecoverPrompt");
             if (open == this) open = null;
         }
 

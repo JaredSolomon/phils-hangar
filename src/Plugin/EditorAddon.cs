@@ -522,15 +522,7 @@ namespace PhilsReusabilitySuite
             GUI.skin = Look.Skin;
             rect = GUILayout.Window(GetInstanceID(), rect, Draw, GUIContent.none, Look.Window, GUILayout.Width(width));
             // Keep clicks on the panel from reaching the editor underneath.
-            if (rect.Contains(Event.current.mousePosition)) InputLockManager.SetControlLock(ControlTypes.EDITOR_LOCK, "PRSBuildPanel");
-            else InputLockManager.RemoveControlLock("PRSBuildPanel");
-        }
-
-        void OnDisable() { InputLockManager.RemoveControlLock("PRSBuildPanel"); }
-
-        void Update()
-        {
-            if (!Showing) InputLockManager.RemoveControlLock("PRSBuildPanel");
+            if (Showing) ClickShield.Cover("PRSBuildPanel", rect, ControlTypes.EDITOR_LOCK);
         }
 
         void Draw(int id)

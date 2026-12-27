@@ -2,6 +2,8 @@
 
 ## Fork, unreleased
 
+- Clicks on the Build, Hangar and recovery windows no longer reach what's behind them. In the editor's Move, Rotate and
+  Root tools every click went through, and closing the Build window picked up the part behind it.
 - The Build, Hangar, Parts bin, crew and recovery windows use KSP's own graphics, font and text colors, so they look like other KSP windows and
   follow UI themes such as ZTheme.
 - Plainer: no banner title bars, count badges or all-capitals labels. Every function is still there.
